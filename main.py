@@ -86,6 +86,8 @@ def solve_maze(chunk):
     sr, sc = divmod(chunk.find(b"S"), stride)
     er, ec = divmod(chunk.find(b"E"), stride)
     manhattan = abs(er - sr) + abs(ec - sc)
+    if manhattan == 1:
+        return 1
     walls = chunk.count(b"#")
     if walls == 0:
         return manhattan
